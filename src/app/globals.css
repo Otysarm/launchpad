@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", Impact, sans-serif;
+
+  --color-ink: #0b1b33;
+  --color-muted: #51607a;
+  --color-brand-950: #071d44;
+  --color-brand-900: #0a2c66;
+  --color-brand-700: #0b4a9e;
+  --color-brand-600: #0f5cc0;
+  --color-brand-100: #dce9fb;
+  --color-brand-50: #eef4fd;
+  --color-mint-500: #14b8a6;
+  --color-mint-700: #0f766e; /* AA-contrast teal for text on light backgrounds (5.5:1 on white) */
+  --color-mint-300: #7fe0cf;
+  --color-mint-100: #d9f6f0;
+  --color-sun: #ffb020;
+}
+
+html { scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .font-heading { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.98; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.4rem;
+         border-radius: 999px; font-weight: 700; font-size: 1rem; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--color-brand-700); color: #fff; box-shadow: 0 8px 20px -8px rgba(11,74,158,.7); }
+  .btn-primary:hover { background: var(--color-brand-600); }
+  .btn-light { background: #fff; color: var(--color-brand-900); box-shadow: 0 8px 24px -10px rgba(0,0,0,.45); }
+  .btn-light:hover { background: var(--color-brand-50); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .card { background: #fff; border: 1px solid #dbe4f1; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(11,27,51,.04), 0 12px 28px -18px rgba(11,27,51,.25); }
+  .section-title { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1; color: var(--color-brand-950); }
+  .field { width: 100%; min-height: 52px; border-radius: .9rem; border: 1.5px solid #c9d6ea; background: #fff; padding: 0 1rem; font-size: 1rem; color: var(--color-ink); }
+  .field:focus-visible { outline: 3px solid rgba(15,92,192,.35); border-color: var(--color-brand-600); }
+  .field[aria-invalid="true"] { border-color: #c62839; }
+}
+
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Hero animations: transform/opacity only, each on its own element (GPU-composited) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .rocket-float { animation: float 5s ease-in-out infinite; will-change: transform; }
+  .motion-ok .flame { animation: flicker .18s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top center; }
+  .motion-ok .orbit-layer { animation: wobble 9s ease-in-out infinite alternate; transform-origin: 50% 62.5%; will-change: transform; }
+
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5%) } }
+  @keyframes flicker { from { transform: scaleY(.88) scaleX(.96) } to { transform: scaleY(1.12) scaleX(1.04) } }
+  @keyframes wobble { from { transform: rotate(-14deg) } to { transform: rotate(14deg) } }
+
+  /* Scroll-reveal with zero JavaScript. Browsers without scroll-driven animations simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(26px) } to { opacity: 1; transform: none } }
+  }
+}
